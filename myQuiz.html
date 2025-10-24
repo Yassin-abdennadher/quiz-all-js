@@ -1,0 +1,77 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        for (let i = 0; i < 3; i++) {
+            let myspan = document.createElement("span");
+            myspan.id = `s${i + 1}`;
+            let title = document.createElement("small");
+            title.innerText = `Question ${i + 1}`;
+            myspan.appendChild(title);
+            myspan.appendChild(document.createElement("br"));
+            document.body.appendChild(myspan);
+
+            document.body.appendChild(document.createElement("br"));
+            for (let j = 0; j < 3; j++) {
+                let mylabel = document.createElement("label");
+                mylabel.textContent = `reponse ${j + 1}`;
+                let myinput = document.createElement("input");
+                myinput.type = "radio";
+                myinput.id = `i ${i + 1} ${j + 1}`;
+                if (j == 0) myinput.style.marginTop = "10px";
+                if (j == 2) myinput.style.marginBottom = "20px";
+
+                document.body.appendChild(myinput);
+                document.body.appendChild(mylabel);
+                document.body.appendChild(document.createElement("br"));
+            }
+
+        }
+
+        fetch('./myQuiz.json')
+            .then(res => res.json())
+            .then(data => {
+                console.log(data.quiz.title);
+                let smalls = document.querySelectorAll('small');
+                let labels = document.querySelectorAll('label');
+                let inputs = document.querySelectorAll('input');
+                for (let i = 0; i < smalls.length; i++) {
+                    smalls[i].textContent = data.quiz.questions[i].question;
+                    for (let j = 0; j < 3; j++) {
+                        const index = (i * 3) + j;
+                        const response = data.quiz.questions[i].responses[j];
+
+                        if (inputs[index] && inputs[index].id === response.id) {
+                            labels[index].textContent = response.text;
+                        }
+                    }
+
+                }
+
+
+            })
+
+        let btn = document.createElement('button');
+        btn.type = 'submit';
+        btn.innerText = 'check answer';
+        document.body.appendChild(btn);
+        btn.addEventListener('click', () => {
+            let input = document.querySelectorAll('input');
+            for (let i = 0; i < input.length; i++) {
+                if (input[i].checked) alert(`l'utilisateur a repondu : ${input[i].id}`);
+            }
+        })
+
+
+
+
+    </script>
+</body>
+
+</html>

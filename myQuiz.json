@@ -1,0 +1,70 @@
+{
+  "quiz": {
+    "title": "Mon Quiz",
+    "questions": [
+      {
+        "id": 1,
+        "question": "Quel langage de programmation est principalement utilisé pour le développement web côté client ?",
+        "responses": [
+          {
+            "id": "i 1 1",
+            "text": "JavaScript",
+            "correct": true
+          },
+          {
+            "id": "i 1 2",
+            "text": "Python",
+            "correct": false
+          },
+          {
+            "id": "i 1 3",
+            "text": "Java",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "question": "Quelles balises HTML sont utilisées pour créer des tableaux ?",
+        "responses": [
+          {
+            "id": "i 2 1",
+            "text": "<table>, <tr>, <td>",
+            "correct": true
+          },
+          {
+            "id": "i 2 2",
+            "text": "<div>, <span>, <p>",
+            "correct": false
+          },
+          {
+            "id": "i 2 3",
+            "text": "<form>, <input>, <button>",
+            "correct": false
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "question": "Quels sont les avantages des CSS ?",
+        "responses": [
+          {
+            "id": "i 3 1",
+            "text": "Séparation du contenu et de la présentation",
+            "correct": true
+          },
+          {
+            "id": "i 3 2",
+            "text": "Meilleure maintenance du code",
+            "correct": true
+          },
+          {
+            "id": "i 3 3",
+            "text": "Exécution côté serveur",
+            "correct": false
+          }
+        ]
+      }
+    ]
+  }
+}
