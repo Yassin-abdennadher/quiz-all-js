@@ -8,6 +8,7 @@
 
 <body>
     <script>
+        let quizData = null;
         for (let i = 0; i < 3; i++) {
             let myspan = document.createElement("span");
             myspan.id = `s${i + 1}`;
@@ -37,7 +38,7 @@
         fetch('./myQuiz.json')
             .then(res => res.json())
             .then(data => {
-                console.log(data.quiz.title);
+                quizData = data;
                 let smalls = document.querySelectorAll('small');
                 let labels = document.querySelectorAll('label');
                 let inputs = document.querySelectorAll('input');
@@ -55,16 +56,43 @@
                 }
 
 
-            })
+            }).catch(error => {
+                console.error('error : ', error);
+                alert('erreur lors du chargement des données');
+            });
 
         let btn = document.createElement('button');
         btn.type = 'submit';
         btn.innerText = 'check answer';
         document.body.appendChild(btn);
         btn.addEventListener('click', () => {
+            if (!quizData) {
+                alert('Les données du quiz ne sont pas encore chargées');
+                return;
+            }
             let input = document.querySelectorAll('input');
+            let label = document.querySelectorAll('label');
             for (let i = 0; i < input.length; i++) {
-                if (input[i].checked) alert(`l'utilisateur a repondu : ${input[i].id}`);
+                if (input[i].checked) {
+                    let inputId = input[i].id; // Exemple: "i 1 2"
+
+                    // Trouve la réponse dans les données
+                    let reponseTrouvee = null;
+                    let questionTrouvee = null;
+
+                    for (let question of quizData.quiz.questions) {
+                        reponseTrouvee = question.responses.find(response => response.id === inputId);
+                        if (reponseTrouvee) {
+                            questionTrouvee = question;
+                            break;
+                        }
+                    }
+
+                    if (reponseTrouvee) {
+                        let estCorrecte = reponseTrouvee.correct ? "VRAI" : "FAUX";
+                        alert(`L'utilisateur a répondu : ${label[i].textContent} - ${estCorrecte}`);
+                    }
+                }
             }
         })
 
